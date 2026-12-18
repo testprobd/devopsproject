@@ -39,3 +39,14 @@ jobs:
       - run: |
           echo "Validating application"
           sleep 5
+  notify:
+    needs: [test, build, deploy, validate]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report pipeline results
+        run: |
+          echo "Test: ${{ needs.test.result }}"
+          echo "Build: ${{ needs.build.result }}"
+          echo "Deploy: ${{ needs.deploy.result }}"
+          echo "Validate: ${{ needs.validate.result }}"
