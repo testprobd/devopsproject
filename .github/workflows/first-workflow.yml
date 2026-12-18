@@ -33,4 +33,4 @@ jobs:
         run: test -f README.md
 
       - name: Check login file
-        run: test -f missing-file.txt
+        run: test -f login.txt
