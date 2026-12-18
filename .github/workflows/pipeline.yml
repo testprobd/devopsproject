@@ -17,6 +17,7 @@ jobs:
           sleep 5
 
   build:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - run: |
@@ -24,6 +25,7 @@ jobs:
           sleep 5
 
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - run: |
@@ -31,6 +33,7 @@ jobs:
           sleep 5
 
   validate:
+    needs: deploy
     runs-on: ubuntu-latest
     steps:
       - run: |
