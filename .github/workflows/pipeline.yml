@@ -1,0 +1,53 @@
+name: Multiple Jobs Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - feature/multiple-jobs
+
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Testing application"
+          sleep 5
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Building application"
+          sleep 5
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Deploying application"
+          sleep 5
+
+  validate:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Validating application"
+          sleep 5
+  notify:
+    needs: [test, build, deploy, validate]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report pipeline results
+        run: |
+          echo "Test: ${{ needs.test.result }}"
+          echo "Build: ${{ needs.build.result }}"
+          echo "Deploy: ${{ needs.deploy.result }}"
+          echo "Validate: ${{ needs.validate.result }}"
